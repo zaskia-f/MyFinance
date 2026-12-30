@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - MyFinance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">◉ <span>MyFinance</span></div>
+
+            <div class="menu-title">MENU UTAMA</div>
+            <nav class="menu">
+                <a href="index.html">▦ Dashboard</a>
+                <a href="transaksi.html" class="active">▤ Transaksi</a>
+                <a href="kategori.html">◉ Kategori</a>
+                <a href="laporan.html">▥ Laporan</a>
+                <a href="anggaran.html">▣ Anggaran</a>
+            </nav>
+
+            <div class="menu-title">LAINNYA</div>
+            <nav class="menu">
+                <a href="pengaturan.html">⚙ Pengaturan</a>
+                <a href="tentang kami.html">ℹ Tentang Kami</a>
+            </nav>
+
+            <div class="profile">
+                <strong id="sidebarNama">Kelompok 2</strong>
+                <p id="sidebarKet" class="profile-sub">Mahasiswa Teknik Informatika</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h2>Manajemen Transaksi</h2>
+                    <p>Catat pemasukan atau pengeluaran serta urutkan data menggunakan Bubble Sort dan Merge Sort.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Tambah Transaksi Baru</div>
+                <form id="formTransaksi">
+                    <div class="form-grid">
+                        <input type="date" id="tanggal" required>
+                        <input type="text" id="keterangan" placeholder="Nama transaksi" required>
+                        <select id="jenis">
+                            <option value="Pemasukan">Pemasukan</option>
+                            <option value="Pengeluaran">Pengeluaran</option>
+                        </select>
+                        <select id="kategoriInput" required>
+                            <option value="Makanan">Makanan</option>
+                            <option value="Transportasi">Transportasi</option>
+                            <option value="Belanja">Belanja</option>
+                            <option value="Tagihan">Tagihan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                        <input type="number" id="nominal" placeholder="Nominal (Rp)" min="1" required>
+                    </div>
+                    <button type="submit" class="form-submit">Simpan Transaksi</button>
+                </form>
+                <p id="pesan" class="pesan-info"></p>
+            </div>
+
+            <div class="card">
+                <div class="transaction-header">
+                    <h3>Daftar Seluruh Transaksi</h3>
+                    <div class="sort-area">
+                        <select id="metode">
+                            <option value="bubble-asc">Bubble Sort: Nominal Terkecil - Terbesar</option>
+                            <option value="bubble-desc">Bubble Sort: Nominal Terbesar - Terkecil</option>
+                            <option value="merge-desc">Merge Sort: Tanggal Terbaru - Terlama</option>
+                            <option value="merge-asc">Merge Sort: Tanggal Terlama - Terbaru</option>
+                        </select>
+                        <button class="sort-button" onclick="urutkanTransaksi()">Urutkan</button>
+                        <button class="reset-button" onclick="resetTransaksi()">Reset</button>
+                    </div>
+                </div>
+
+                <p id="infoSort" class="sort-info-text"></p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DESKRIPSI</th>
+                                <th>KATEGORI</th>
+                                <th>JENIS</th>
+                                <th>NOMINAL</th>
+                                <th>STATUS</th>
+                                <th>TANGGAL</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daftarTransaksi"></tbody>
+                    </table>
+                </div>
+
+                <div id="paginationTransaksi" class="pagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

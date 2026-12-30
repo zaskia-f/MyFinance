@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - MyFinance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">◉ <span>MyFinance</span></div>
+
+            <div class="menu-title">MENU UTAMA</div>
+            <nav class="menu">
+                <a href="index.html">▦ Dashboard</a>
+                <a href="transaksi.html">▤ Transaksi</a>
+                <a href="kategori.html">◉ Kategori</a>
+                <a href="laporan.html" class="active">▥ Laporan</a>
+                <a href="anggaran.html">▣ Anggaran</a>
+            </nav>
+
+            <div class="menu-title">LAINNYA</div>
+            <nav class="menu">
+                <a href="pengaturan.html">⚙ Pengaturan</a>
+                <a href="tentang kami.html">ℹ Tentang Kami</a>
+            </nav>
+
+            <div class="profile">
+                <strong id="sidebarNama">Kelompok 2</strong>
+                <p id="sidebarKet" class="profile-sub">Mahasiswa Teknik Informatika</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h2>Laporan Keuangan</h2>
+                    <p>Rekapitulasi arus kas bulanan dan perbandingan pemasukan terhadap pengeluaran.</p>
+                </div>
+                <button class="top-button" onclick="eksporCSV()">Unduh Laporan (CSV)</button>
+            </div>
+
+            <div class="summary summary-3">
+                <div class="card">
+                    <p>Rata-rata Pengeluaran / Transaksi</p>
+                    <h2 id="lapRataKeluar">Rp 0</h2>
+                    <small>Dari total transaksi keluar</small>
+                </div>
+                <div class="card">
+                    <p>Pengeluaran Terbesar</p>
+                    <h2 class="expense" id="lapMaxKeluar">Rp 0</h2>
+                    <small id="lapKetMax">-</small>
+                </div>
+                <div class="card">
+                    <p>Rasio Tabungan (Saving Rate)</p>
+                    <h2 id="lapRasio">0%</h2>
+                    <small>Persentase sisa dari pemasukan</small>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="transaction-header">
+                    <h3>Rekapitulasi Bulanan</h3>
+                    <!-- ================= PEMBATAS: UI SEARCH (LINEAR SEARCH) ================= -->
+                    <div class="sort-area">
+                        <input type="text" id="cariLaporan" placeholder="Cari bulan (YYYY-MM) atau status...">
+                        <button class="sort-button" onclick="cariLaporanBulanan()">Cari</button>
+                        <button class="reset-button" onclick="resetCariLaporan()">Reset</button>
+                    </div>
+                    <!-- ================= AKHIR UI SEARCH ================= -->
+                </div>
+
+                <p id="infoSearch" class="sort-info-text"></p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BULAN / TAHUN</th>
+                                <th>TOTAL PEMASUKAN</th>
+                                <th>TOTAL PENGELUARAN</th>
+                                <th>SELISIH BERSIH</th>
+                                <th>STATUS ARUS KAS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelLaporanBulanan"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

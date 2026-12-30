@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori - MyFinance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">◉ <span>MyFinance</span></div>
+
+            <div class="menu-title">MENU UTAMA</div>
+            <nav class="menu">
+                <a href="index.html">▦ Dashboard</a>
+                <a href="transaksi.html">▤ Transaksi</a>
+                <a href="kategori.html" class="active">◉ Kategori</a>
+                <a href="laporan.html">▥ Laporan</a>
+                <a href="anggaran.html">▣ Anggaran</a>
+            </nav>
+
+            <div class="menu-title">LAINNYA</div>
+            <nav class="menu">
+                <a href="pengaturan.html">⚙ Pengaturan</a>
+                <a href="tentang kami.html">ℹ Tentang Kami</a>
+            </nav>
+
+            <div class="profile">
+                <strong id="sidebarNama">Kelompok 2</strong>
+                <p id="sidebarKet" class="profile-sub">Mahasiswa Teknik Informatika</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h2>Analisis Kategori</h2>
+                    <p>Rincian total pengeluaran dan jumlah transaksi berdasarkan masing-masing kategori.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">Proporsi Pengeluaran</div>
+                    <div class="donut-area">
+                        <div class="donut" id="donut">
+                            <div class="donut-center">
+                                <strong id="totalKategori">Rp 0</strong>
+                                <p>Total Keluar</p>
+                            </div>
+                        </div>
+                        <div class="legend" id="legend"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Statistik per Kategori</div>
+                    <div id="listDetailKategori"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

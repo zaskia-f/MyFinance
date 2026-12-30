@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - MyFinance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">◉ <span>MyFinance</span></div>
+
+            <div class="menu-title">MENU UTAMA</div>
+            <nav class="menu">
+                <a href="index.html">▦ Dashboard</a>
+                <a href="transaksi.html">▤ Transaksi</a>
+                <a href="kategori.html">◉ Kategori</a>
+                <a href="laporan.html">▥ Laporan</a>
+                <a href="anggaran.html">▣ Anggaran</a>
+            </nav>
+
+            <div class="menu-title">LAINNYA</div>
+            <nav class="menu">
+                <a href="pengaturan.html" class="active">⚙ Pengaturan</a>
+                <a href="tentang kami.html">ℹ Tentang Kami</a>
+            </nav>
+
+            <div class="profile">
+                <strong id="sidebarNama">Kelompok 2</strong>
+                <p id="sidebarKet" class="profile-sub">Mahasiswa Teknik Informatika</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h2>Pengaturan Aplikasi</h2>
+                    <p>Kelola informasi profil pengguna dan manajemen penyimpanan database MySQL.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Profil Pengguna</div>
+                <form id="formProfil">
+                    <div class="form-grid">
+                        <input type="text" id="inputNamaProfil" placeholder="Nama Pengguna / Kelompok" required>
+                        <input type="text" id="inputKetProfil" placeholder="Keterangan / Institusi" required>
+                    </div>
+                    <button type="submit" class="form-submit">Perbarui Profil</button>
+                </form>
+                <p id="pesanProfil" class="pesan-info"></p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Manajemen Data</div>
+                <div class="setting-row">
+                    <div>
+                        <h4>Hapus Semua Data</h4>
+                        <p>Menghapus seluruh riwayat transaksi dari database MySQL.</p>
+                    </div>
+                    <button class="delete" onclick="hapusSemuaData()">Reset Total</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

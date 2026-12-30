@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MyFinance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">◉ <span>MyFinance</span></div>
+
+            <div class="menu-title">MENU UTAMA</div>
+            <nav class="menu">
+                <a href="index.html" class="active">▦ Dashboard</a>
+                <a href="transaksi.html">▤ Transaksi</a>
+                <a href="kategori.html">◉ Kategori</a>
+                <a href="laporan.html">▥ Laporan</a>
+                <a href="anggaran.html">▣ Anggaran</a>
+            </nav>
+
+            <div class="menu-title">LAINNYA</div>
+            <nav class="menu">
+                <a href="pengaturan.html">⚙ Pengaturan</a>
+                <a href="tentang kami.html">ℹ Tentang Kami</a>
+            </nav>
+
+            <div class="profile">
+                <strong id="sidebarNama">Kelompok 2</strong>
+                <p id="sidebarKet" class="profile-sub">Mahasiswa Teknik Informatika</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Ringkasan kondisi keuangan pribadi secara menyeluruh.</p>
+                </div>
+                <a href="transaksi.html" class="top-button">+ Tambah Transaksi</a>
+            </div>
+
+            <div class="summary">
+                <div class="card">
+                    <div class="icon">💰</div>
+                    <p>Total Pemasukan</p>
+                    <h2 class="income" id="pemasukan">Rp 0</h2>
+                    <small>Seluruh pemasukan</small>
+                </div>
+
+                <div class="card">
+                    <div class="icon">💸</div>
+                    <p>Total Pengeluaran</p>
+                    <h2 class="expense" id="pengeluaran">Rp 0</h2>
+                    <small>Seluruh pengeluaran</small>
+                </div>
+
+                <div class="card">
+                    <div class="icon">💳</div>
+                    <p>Saldo Akhir</p>
+                    <h2 id="saldo">Rp 0</h2>
+                    <small>Sisa uang saat ini</small>
+                </div>
+
+                <div class="card">
+                    <div class="icon">📊</div>
+                    <p>Total Transaksi</p>
+                    <h2 id="jumlah">0</h2>
+                    <small>Transaksi tercatat</small>
+                </div>
+            </div>
+
+            <div class="charts">
+                <div class="card">
+                    <div class="card-title">Kategori Pengeluaran</div>
+                    <div class="donut-area">
+                        <div class="donut" id="donut">
+                            <div class="donut-center">
+                                <strong id="totalKategori">Rp 0</strong>
+                                <p>Total Keluar</p>
+                            </div>
+                        </div>
+                        <div class="legend" id="legend"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Grafik Pengeluaran</div>
+                    <div class="chart-controls">
+                        <span>Ringkasan pengeluaran per bulan</span>
+                        <select id="periode" onchange="tampilkanGrafik()">
+                            <option value="6">6 Bulan</option>
+                            <option value="3">3 Bulan</option>
+                        </select>
+                    </div>
+                    <div class="bar-chart" id="grafik"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="transaction-header">
+                    <h3>5 Transaksi Terakhir</h3>
+                    <a href="transaksi.html" class="reset-button link-btn">Lihat Semua</a>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DESKRIPSI</th>
+                                <th>KATEGORI</th>
+                                <th>JENIS</th>
+                                <th>NOMINAL</th>
+                                <th>TANGGAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelDashboard"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

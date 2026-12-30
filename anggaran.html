@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggaran - MyFinance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">◉ <span>MyFinance</span></div>
+
+            <div class="menu-title">MENU UTAMA</div>
+            <nav class="menu">
+                <a href="index.html">▦ Dashboard</a>
+                <a href="transaksi.html">▤ Transaksi</a>
+                <a href="kategori.html">◉ Kategori</a>
+                <a href="laporan.html">▥ Laporan</a>
+                <a href="anggaran.html" class="active">▣ Anggaran</a>
+            </nav>
+
+            <div class="menu-title">LAINNYA</div>
+            <nav class="menu">
+                <a href="pengaturan.html">⚙ Pengaturan</a>
+                <a href="tentang kami.html">ℹ Tentang Kami</a>
+            </nav>
+
+            <div class="profile">
+                <strong id="sidebarNama">Kelompok 2</strong>
+                <p id="sidebarKet" class="profile-sub">Mahasiswa Teknik Informatika</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h2>Perencanaan Anggaran</h2>
+                    <p>Tetapkan batas pengeluaran maksimal per kategori untuk mengontrol keuangan.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">Atur Batas Anggaran</div>
+                    <form id="formAnggaran">
+                        <div class="form-grid form-grid-1">
+                            <select id="kategoriAnggaran">
+                                <option value="Makanan">Makanan</option>
+                                <option value="Transportasi">Transportasi</option>
+                                <option value="Belanja">Belanja</option>
+                                <option value="Tagihan">Tagihan</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                            <input type="number" id="batasAnggaran" placeholder="Batas Maksimal (Rp)" min="1000"
+                                required>
+                        </div>
+                        <button type="submit" class="form-submit">Simpan Batas Anggaran</button>
+                    </form>
+                    <p id="pesanAnggaran" class="pesan-info"></p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Realisasi Anggaran Saat Ini</div>
+                    <div id="daftarAnggaran"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
